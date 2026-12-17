@@ -1,3 +1,4 @@
+
 async function studentLogin() {
 
     const collegeID = document.getElementById("collegeID").value.trim();
@@ -14,6 +15,8 @@ async function studentLogin() {
 
             method: "POST",
 
+            credentials: "include",
+
             headers: {
                 "Content-Type": "application/json"
             },
@@ -28,28 +31,21 @@ async function studentLogin() {
         const data = await response.json();
 
         if (!response.ok) {
-
-            alert(data.message);
+            alert(data.message || "Login failed");
             return;
-
         }
 
         localStorage.setItem("student", JSON.stringify(data.student));
 
         if (data.firstLogin == 1) {
-
             window.location.href = "student_change_password.html";
-
         } else {
-
             window.location.href = "student_dashboard.html";
-
         }
 
-    }
+    } catch (err) {
 
-    catch (err) {
-
+        console.error("Login error:", err);
         alert("Cannot connect to backend.");
 
     }

@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Document</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 { text-align: center; }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ffcc00;
+            border: none;
+            border-radius: 10px;
+            margin-top: 18px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .section-divider {
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            margin: 30px 0;
+        }
+
+        .notice-bar {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .notice-bar p {
+            line-height: 1.5;
+        }
+
+        .notice-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .notice-buttons button {
+            flex: 1;
+        }
+
+        .cancel-button {
+            background: white;
+            color: #333;
+        }
+
+        .special-section {
+            display: none;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .section-description {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: white;
+        }
+        .special-notice {
+    display: none;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.special-notice button {
+    width: auto;
+    padding: 10px 18px;
+    margin: 10px 5px 0;
+}
+
+.special-section {
+    display: none;
+}
+
+    </style>
+    
+</head>
+
+<body>
+
+<div class="request-container">
+
+    <h2>Request Document</h2>
+
+    <!-- SPECIAL REQUEST NOTIFICATION -->
+    <div class="special-notice" id="specialNotice">
+
+        <h3>Request Limit Reached!</h3>
+
+        <p>
+            You have already submitted two requests for this document
+            during the current calendar year.
+        </p>
+
+        <p>
+            If you need this document again, please submit a
+            Special Request for review.
+        </p>
+
+        <div class="notice-buttons">
+
+            <button type="button" onclick="openSpecialRequest()">
+                Go to Special Request
+            </button>
+
+            <button type="button"
+                    class="cancel-button"
+                    onclick="closeSpecialNotice()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- NORMAL DOCUMENT REQUEST -->
+    <div id="normalRequestSection">
+
+        <label for="documentType">Select Document</label>
+
+        <select id="documentType">
+            <option value="">Select Document</option>
+            <option value="Bonafide Certificate">Bonafide Certificate</option>
+            <option value="Transcript">Transcript</option>
+            <option value="Study Certificate">Study Certificate</option>
+            <option value="Transfer Certificate">Transfer Certificate</option>
+            <option value="Migration Certificate">Migration Certificate</option>
+            <option value="Other">Other / Document not listed</option>
+        </select>
+
+        <input
+            type="text"
+            id="otherDocument"
+            placeholder="Enter the document name"
+            maxlength="100"
+            style="display:none;"
+        >
+
+        <label for="purpose">Purpose of Request</label>
+
+        <textarea
+            id="purpose"
+            rows="5"
+            placeholder="Explain why you need this document"
+        ></textarea>
+
+        <button type="button" onclick="submitRequest()">
+            Submit Request
+        </button>
+
+    </div>
+
+
+    <hr class="section-divider">
+
+
+    <!-- SPECIAL REQUEST FORM -->
+    <div class="special-section" id="specialSection">
+
+        <h2>Special Document Request</h2>
+
+        <p class="section-description">
+            Use this form if you have reached the normal request limit
+            or need a document that requires special review.
+        </p>
+
+        <label for="specialDocumentType">Select Document</label>
+
+        <select id="specialDocumentType">
+            <option value="">Select Document</option>
+            <option value="Bonafide Certificate">Bonafide Certificate</option>
+            <option value="Transcript">Transcript</option>
+            <option value="Study Certificate">Study Certificate</option>
+            <option value="Transfer Certificate">Transfer Certificate</option>
+            <option value="Migration Certificate">Migration Certificate</option>
+            <option value="Other">Other / Document not listed</option>
+        </select>
+
+        <input
+            type="text"
+            id="specialOtherDocument"
+            placeholder="Enter the document name"
+            maxlength="100"
+            style="display:none;"
+        >
+
+        <label for="specialReason">Reason for Special Request</label>
+
+        <textarea
+            id="specialReason"
+            rows="5"
+            placeholder="Explain why you need this document"
+        ></textarea>
+
+        <button type="button" onclick="submitSpecialRequest()">
+            Submit Special Request
+        </button>
+
+    </div>
+
+
+    <a href="student_dashboard.html" class="back-link">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<script src="student_request_document.js"></script>
+
+</body>
+</html>

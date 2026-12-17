@@ -311,36 +311,4 @@ router.post("/special-request",(req,res)=>{
 
 });
 
-router.post("/withdraw",(req,res)=>{
-
-    const{
-
-        requestID
-
-    }=req.body;
-
-    const sql="DELETE FROM requests WHERE request_id=?";
-
-    db.query(sql,[requestID],err=>{
-
-        if(err){
-
-            return res.status(500).json({
-
-                success:false
-
-            });
-`` 
-        }
-
-        res.json({
-
-            success:true
-
-        });
-
-    });
-
-});
-
 module.exports = router;
